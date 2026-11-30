@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Research Indian IPOs with company filings, fundamentals, market premiums, and listing calendars in a private workspace."
+    />
+    <meta name="theme-color" content="#123d32" />
+    <title>IPO Atlas · Market overview</title>
+    <link rel="icon" href="./static/assets/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./static/assets/dm-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./static/styles.css" />
+    <script defer src="./static/assets/lucide.min.js"></script>
+    <script defer src="./static/core.js"></script>
+    <script defer src="./static/views.js"></script>
+    <script defer src="./static/research.js"></script>
+    <script defer src="./static/workspace.js"></script>
+    <script defer src="./static/local-workspace.js"></script>
+    <script defer src="./static/local-documents.js"></script>
+    <script defer src="./static/public-overview.js"></script>
+    <script defer src="./static/public-site.js"></script>
+    <script defer src="./static/app.js"></script>
+  <link rel="stylesheet" href="./static/public.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="mobileScrim"></div>
+    <aside id="sidebar">
+      <a class="brand" href="#overview" aria-label="IPO Atlas home"
+        ><img src="./static/assets/mark.svg" alt="" /><span
+          >IPO<span class="brand-light">Atlas</span></span
+        ></a
+      >
+      <nav id="navigation" aria-label="Main navigation"></nav>
+      <div class="side-bottom">
+        <div class="source-state">
+          <span class="status-orb"></span>
+          <div>
+            <strong>Market data</strong
+            ><small id="snapshot-side">Loading snapshot</small>
+          </div>
+          <button
+            class="icon-button"
+            data-action="sources"
+            aria-label="View data sources"
+          >
+            <i data-lucide="info"></i>
+          </button>
+        </div>
+        <button class="workspace" data-action="workspace">
+          <span class="workspace-icon"><i data-lucide="layers-3"></i></span>
+          <div>
+            <strong>Personal workspace</strong
+            ><small>Private research desk</small>
+          </div>
+        </button>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <div class="bread">
+          <button
+            class="icon-button mobile-menu"
+            aria-label="Open navigation"
+            aria-controls="sidebar"
+            aria-expanded="false"
+            data-action="menu"
+          >
+            <i data-lucide="menu"></i></button
+          ><i class="bread-ico" data-lucide="panels-top-left"></i
+          ><span>Workspace</span><i data-lucide="chevron-right"></i
+          ><b id="breadcrumb">Overview</b>
+        </div>
+        <div class="top-actions">
+          <button class="search-trigger" data-action="search" aria-label="Search IPOs" aria-keyshortcuts="Control+K Meta+K">
+            <i data-lucide="search"></i><span>Search IPOs...</span
+            ><kbd>Ctrl K</kbd></button
+          ><button
+            class="icon-button bell"
+            data-action="events"
+            aria-label="Market events"
+          >
+            <i data-lucide="bell"></i><b></b></button
+          ><span class="top-divider"></span
+          ><button
+            class="avatar"
+            data-action="workspace"
+            aria-label="Personal workspace"
+          >
+            P
+          </button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <div class="loading">
+          <span class="spinner"></span>Loading market research…
+        </div>
+      </main>
+      <footer>
+        <span>IPO Atlas</span><span>Indian primary market research</span
+        ><button data-action="sources">
+          Data sources <i data-lucide="arrow-up-right"></i>
+        </button>
+      </footer>
+    </div>
+    <dialog id="dialog"><div id="dialogContent"></div></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

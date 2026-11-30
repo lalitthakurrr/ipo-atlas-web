@@ -37,7 +37,11 @@ function render() {
     "gmp",
     "archive",
   ].includes(S.route);
-  $("#main").innerHTML =
+  const publicArchive = globalThis.AtlasPublic && S.sourceStatus?.sourceMode === "open-history";
+  if (publicArchive && S.route === "overview") $("#main").innerHTML = publicOverview();
+  else if (publicArchive && S.route === "archive") $("#main").innerHTML = publicArchiveView();
+  else if (publicArchive && S.route === "gmp") $("#main").innerHTML = AtlasPublic.gmpView();
+  else $("#main").innerHTML =
     needsMarket && !S.issues.length
       ? empty(
           "Waiting for market data",
@@ -294,6 +298,7 @@ function openSearch() {
   $("#globalQuery").focus();
 }
 function sources() {
+  if (globalThis.AtlasPublic) return AtlasPublic.sources();
   const s = S.sourceStatus || {},
     state = sourceStatus();
   const publisher = S.market.source

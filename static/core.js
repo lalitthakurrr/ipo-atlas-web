@@ -195,6 +195,7 @@ function closeModal() {
   if ($("#dialog").open) $("#dialog").close();
 }
 async function api(url, options) {
+  if (globalThis.AtlasPublic) return AtlasPublic.request(url, options);
   options = { ...options, headers: { ...options?.headers } };
   if (options.method && options.method !== "GET")
     options.headers["X-IPO-Atlas"] = "1";

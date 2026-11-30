@@ -221,7 +221,7 @@ function calendarView() {
   return (
     head(
       "IPO calendar",
-      "Track issue openings, deadlines, allotments, and listing dates.",
+      S.sourceStatus?.sourceMode === "open-history" ? "Selected historical listing dates. Current issue schedules are awaiting a provider." : "Track issue openings, deadlines, allotments, and listing dates.",
       `<div class="actions"><button class="btn" data-action="calScope" aria-pressed="${S.calSaved}">${ico("bookmark")}${S.calSaved ? "Watchlist only" : "All companies"}</button>${button("exportCalendar", "Export month", "calendar-arrow-down", "btn primary")}</div>`,
     ) +
     `<section class="panel"><div class="section-head calendar-controls"><h2>${date.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })}</h2><div class="row">${button("calToday", "Today", "", "small-btn")}<button class="icon-button" data-action="month" data-delta="-1" aria-label="Previous month">${ico("chevron-left")}</button><button class="icon-button" data-action="month" data-delta="1" aria-label="Next month">${ico("chevron-right")}</button></div></div><div class="calendar-outer"><div class="calendar-grid">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => `<div class="day-head">${d}</div>`).join("")}${Array.from(

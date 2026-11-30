@@ -31,7 +31,13 @@ The hourly worker runs while the service is online, even with zero visitors. Vis
 | On-demand sources | The local service retrieved 125 daily closes for Swiggy and eight press headlines for Foodlink. |
 | Deployment configuration | The Render blueprint passed schema validation. The release includes a GitHub Actions workflow for backend and browser checks. |
 
-## Public launch
+## Free public deployment
+
+The GitHub Pages edition went live on 30 November 2026. The first hosted workflow retrieved six CC0 historical Indian IPO listing records and successfully published the site. The public URL, source panel, archive, PDF upload and persistence, GMP coverage message, and phone layout passed checks in Chromium and WebKit. The full 505-page prospectus also passed the browser-local reader in both engines. [Public site](https://lalitthakurrr.github.io/ipo-atlas-web/) · [First successful hosted refresh](https://github.com/lalitthakurrr/ipo-atlas-web/actions/runs/46356830512)
+
+The public workflow is scheduled hourly at minute 17 UTC, or minute 47 IST. GitHub may delay a run. Failed checks leave the last successful release online. This edition stores private filings and watchlists locally in each browser. The six historical dates refresh automatically. The directory needs an authorized provider for new live issues, GMP, and future issue dates. [Public implementation and configuration](pages/README.md)
+
+## Optional full-service hosting
 
 The blueprint targets **one paid Render Standard service with a 2 GB persistent disk**. The disk keeps market history, documents and private workspaces across restarts. The release ZIP contains the application, tests, a sample market snapshot and an indexed public filing. Keep the sample material in a private repository for evaluation.
 
@@ -39,4 +45,4 @@ The blueprint targets **one paid Render Standard service with a 2 GB persistent 
 2. Extract the ZIP into a private Git repository. Connect that repository to Render as a Blueprint and set `IPO_SOURCE` to the chosen source. Review the hosting and disk costs before applying.
 3. Once Render supplies an HTTPS URL, open `/healthz` and **Data sources**. Confirm the first successful collection and the next scheduled check. Private workspaces depend on keeping the disk and its signing secret when redeploying.
 
-The project currently has a local preview. Public hosting and the first collection on the chosen host remain outstanding. [Deployment and backup instructions](README.md)
+The full Flask application also runs locally with its publisher collectors. A paid host and synchronized server workspaces remain an optional deployment. [Deployment and backup instructions](README.md)

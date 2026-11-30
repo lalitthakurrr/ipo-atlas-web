@@ -1,6 +1,6 @@
 @font-face {
   font-family: DM Sans;
-  src: url(/static/assets/dm-sans.woff2) format("woff2");
+  src: url(assets/dm-sans.woff2) format("woff2");
   font-weight: 100 1000;
   font-style: normal;
   font-display: swap;
@@ -544,7 +544,7 @@ main {
   content: "";
   position: absolute;
   inset: 0 0 0 20%;
-  background: url(/static/assets/tower.webp) 48% 58% / cover;
+  background: url(assets/tower.webp) 48% 58% / cover;
   z-index: -2;
 }
 .spotlight:after {

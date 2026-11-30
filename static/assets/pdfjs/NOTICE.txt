@@ -1,0 +1,7 @@
+The local filing reader uses the legacy browser bundles from Mozilla PDF.js, pdfjs-dist 6.5.438. The application loads these files on demand to read the text layer of a locally selected PDF. The upstream Apache 2.0 license is in LICENSE.
+
+Source https://github.com/mozilla/pdf.js
+Distribution https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz
+npm distribution integrity sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==
+
+pdf.min.mjs and pdf.worker.min.mjs are unchanged copies of the corresponding legacy/build files.

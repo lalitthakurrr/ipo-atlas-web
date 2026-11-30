@@ -2,7 +2,13 @@
 
 A web research desk for Indian mainboard and SME IPOs. It combines issuer filings, fundamentals, subscription demand, unofficial GMP, past listings, and a private research workspace. The dashboard tracks changes and upcoming deadlines. The calendar uses the current Indian date.
 
-## Deploy on Render
+## Live website
+
+The public edition runs on free GitHub Pages. It checks six historical Indian IPO listing records on Wikidata every hour through GitHub Actions. Open tabs look for new data every minute. Visitors can analyze PDF and text filings, bookmark issuers, and keep notes in their own browser. Current GMP and upcoming-issue coverage await a provider that permits public redistribution. [Open the website](https://lalitthakurrr.github.io/ipo-atlas-web/) · [Hosted refresh history](https://github.com/lalitthakurrr/ipo-atlas-web/actions/workflows/publish.yml)
+
+To rebuild the free publication repository from this source, run `python pages/build.py path/to/new-folder`. It copies the browser application, open historical data and the deployment workflow. To configure an authorized market feed, set the Actions repository secrets described in the public edition’s guide. [Free hosting and feed setup](pages/README.md)
+
+## Optional full-service deployment on Render
 
 1. Put the project files in a private Git repository with `render.yaml` at its root. Exclude `.local`, backups, virtual environments, and secrets.
 2. In Render, choose **New → Blueprint**, connect the repository, and review the proposed service and disk. The blueprint requests **one paid Standard web service and a 2 GB persistent disk**. Render shows the current price before provisioning.
@@ -33,7 +39,7 @@ Open the local site in your browser. On Mac, **⌘ K** opens IPO search. On Wind
 
 Linux uses the same commands as macOS. For another hosting provider, use the same build and start commands as the blueprint, an HTTPS reverse proxy, and a persistent writable `IPO_DATA_DIR`.
 
-## Data updates and availability
+## Server edition data updates and availability
 
 The built-in worker starts with the web service. By default it checks providers every 60 minutes, even with zero visitors. Browser tabs check for a new saved snapshot once per minute while visible and when brought back into focus.
 

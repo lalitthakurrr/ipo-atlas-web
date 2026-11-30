@@ -21,6 +21,7 @@ async function loadWorkspace() {
   }
 }
 function workspaceDialog() {
+  if (globalThis.AtlasPublic) return AtlasPublic.workspace();
   const notes = Object.values(S.notes).reduce((s, r) => s + r.length, 0);
   modal(
     "Your research workspace",
@@ -49,6 +50,8 @@ function openWorkspaceForm() {
 function sourceStatus() {
   const s = S.sourceStatus || {},
     stamp = s.lastSuccessAt || S.market?.asOf;
+  if (s.sourceMode === "open-history" && !s.stale)
+    return { label: "Historical listings", tone: "current" };
   if (s.outcome === "running")
     return { label: "Checking providers", tone: "working" };
   if (s.outcome === "failed" || s.stale)

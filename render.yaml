@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: ipo-atlas
+    runtime: python
+    plan: standard
+    buildCommand: python -m pip install --require-hashes -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /healthz
+    numInstances: 1
+    disk:
+      name: atlas-data
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: IPO_ENV
+        value: production
+      - key: IPO_DATA_DIR
+        value: /var/data/ipo-atlas
+      - key: IPO_REFRESH_MINUTES
+        value: "60"
+      - key: IPO_ADMIN_TOKEN
+        generateValue: true
+      - key: IPO_SOURCE
+        sync: false
+

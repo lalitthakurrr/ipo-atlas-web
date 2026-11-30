@@ -55,7 +55,7 @@ def collect():
         "maxlag": 5,
     })
     request = Request(f"{API}?{query}", headers={
-        "User-Agent": "IPOAtlas/1.0 (https://github.com/lalitthakurrr/ipo-atlas; Indian IPO listing archive)",
+        "User-Agent": "IPOAtlas/1.0 (https://github.com/lalitthakurrr/ipo-atlas-web; Indian IPO listing archive)",
         "Accept": "application/json",
     })
     with urlopen(request, timeout=25) as response:

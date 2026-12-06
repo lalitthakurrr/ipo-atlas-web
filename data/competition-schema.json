@@ -1,0 +1,23 @@
+{
+  "analyst_ratings": {
+    "description": "Store analyst sentiment, target prices, and ratings (e.g., Buy, Avoid, Apply).",
+    "structure": {
+      "issue_id": "string",
+      "rating": "enum(Avoid, Neutral, Apply, Subscribe)",
+      "analyst_name": "string",
+      "target_price": "float",
+      "rationale": "string",
+      "published_at": "ISO8601"
+    }
+  },
+  "competitive_metrics": {
+    "description": "Store listing-day performance and ranking data for competitive comparison.",
+    "structure": {
+      "issue_id": "string",
+      "listing_day_gain_percent": "float",
+      "subscription_rank": "int",
+      "is_trending": "boolean",
+      "social_sentiment_score": "float"
+    }
+  }
+}

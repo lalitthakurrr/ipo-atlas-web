@@ -27,7 +27,7 @@
           ${mark(row)}<span><strong>${esc(row.name)}</strong>${row.symbol ? `<small>${esc(row.symbol)}</small>` : ""}</span>
         </a>
         <time datetime="${esc(row.listing)}">${esc(dateFmt(row.listing, true))}</time>
-        ${external(row.source, row.provider || "Listing source", "public-record-source")}
+        ${external(row.listingSource || row.source, row.listingSource ? "NSE listing" : row.provider || "Listing source", "public-record-source")}
         <button class="save-button ${saved ? "saved" : ""}" data-action="save" data-id="${esc(row.id)}"
           aria-pressed="${saved}" aria-label="${esc((saved ? "Remove " : "Save ") + row.name + (saved ? " from" : " to") + " watchlist")}">${ico("bookmark")}</button>
       </li>`;
@@ -35,7 +35,7 @@
   }
 
   function noRecords() {
-    return empty("No listing records available", "You can still open a filing in Document lab or check the exchange’s IPO directory.", "archive");
+    return empty("No listing records available", "You can still open a filing in Document lab or check the exchange's IPO directory.", "archive");
   }
 
   function archiveResults() {
@@ -81,28 +81,45 @@
 
   function publicOverview() {
     const rows = archiveRows().slice(0, 4);
-    return head("IPO research desk", "Research Indian public offerings through company filings and past listings.") +
-      `<div class="public-dashboard">
-        <div class="public-intro">
-          <section class="public-hero" aria-labelledby="filingPitch">
-            <div><h2 id="filingPitch">Read an IPO prospectus</h2>
-            <p>Find the issuer’s risk factors, financial disclosures and use of proceeds. Follow each excerpt to its page in the filing.</p></div>
-            <a class="btn mint" href="#documents">${ico("file-search")} Open Document lab ${ico("arrow-right")}</a>
-          </section>
-          <section class="panel public-official">
-            <h2>Official sources</h2>
-            ${sourceRow(sebi, "files", "SEBI filings", "Prospectuses and public issue documents")}
-            ${sourceRow(nse, "calendar-days", "NSE public issues", "Current issue dates and exchange notices")}
-            <p class="public-coverage">This edition covers past listings. Live GMP and the current IPO calendar are unavailable here.</p>
-          </section>
-        </div>
-        <section class="panel public-archive-panel">
-          <div class="section-head public-panel-head"><div><h2>Selected past listings</h2><p>Listing dates and the source for each company.</p></div>
-            <a class="text-link" href="#archive">View archive ${ico("arrow-right")}</a></div>
-          ${rows.length ? listings(rows) : noRecords()}
-        </section>
-      </div>`;
-  }
+    const current = orderRows(S.issues.filter(r => ["Open","Upcoming"].includes(r.status)));
+    const open = current.filter(r => r.status === "Open").length;
+    const notices = S.market.announcements || [];
+    const schedule = current.map(r => `<li class="public-offer"><a class="public-company" href="#issue/${encodeURIComponent(r.id)}">${mark(r)}<span><strong>${esc(r.name)}</strong><small>${esc(r.board)}${r.price ? " · " + esc(band(r)) : ""}</small></span></a>
+      ${badge(r)}<span class="offer-window">${dateFmt(r.open)} – ${dateFmt(r.close)}</span></li>`).join("");
+
+    // Competitive Insight Cards - IPOJi style metrics
+    const analystRows = current.map(r => {
+      const comp = r.competitive || {};
+      return `
+        <div class="public-insight-card">
+          <h3>${esc(r.name)}</h3>
+          <div class="insight-meta">
+            <span class="insight-gain">${comp.listing_gain !== undefined ? fmt(comp.listing_gain) + "% listing gain" : "—"}</span>
+            <span class="insight-sub">${comp.sub_rank ? "Sub Rank #" + comp.sub_rank : "—"}</span>
+            ${comp.rating ? `<span class="insight-rating">${comp.rating}</span>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+
+    return head("IPO research desk", "Indian public offerings, from the first filing to the listing.", dateBtn()) +
+      `<div class="public-dashboard"><div class="public-intro">
+        <section class="public-hero"><div><h2>IPO calendar</h2>
+        <p><strong>${fmt(open)} open for bidding</strong> and ${fmt(current.length - open)} upcoming in the latest offer schedules.</p></div>
+        <a class="btn mint" href="#calendar">${ico("calendar-days")} Open calendar ${ico("arrow-right")}</a></section>
+        <section class="panel public-official"><h2>Research tools</h2>
+          <a class="public-source" href="#gmp"><span class="public-source-icon">${ico("activity")}</span><span><strong>Grey market premiums</strong><small>Publisher quotes and dated market coverage</small></span>${ico("arrow-up-right", "public-source-arrow")}</a>
+          <a class="public-source" href="#documents"><span class="public-source-icon">${ico("file-search")}</span><span><strong>Document lab</strong><small>Read financials and risks with page-level evidence</small></span>${ico("arrow-up-right", "public-source-arrow")}</a>
+          <p class="public-coverage">Last filing check · ${esc(stampIST(S.market.filingsCheckedAt))}</p></section></div>
+        <section class="panel"><div class="section-head public-panel-head"><div><h2>Open & upcoming IPOs</h2><p>Bid windows in India Standard Time.</p></div><a class="text-link" href="#explorer">Explore all ${ico("arrow-right")}</a></div>
+          ${current.length ? '<ul class="public-listings">'+schedule+'</ul>' : empty("No verified bid windows", "Review the latest filing announcements below.", "calendar-days")}</section>
+        <section class="panel public-official"><div class="section-head"><div><h2>Filing announcements</h2><p>Red herring prospectuses and amendments published by SEBI.</p></div>${external(sebi,"All filings","text-link")}</div>
+          ${notices.length ? notices.slice(0,5).map(n => sourceRow(n.url,"file-text",n.title,dateFmt(n.date,true))).join("") : '<p class="body-text">Check the SEBI directory for the latest notices.</p>'}
+          ${notices.length > 5 ? '<details class="more-notices"><summary>Earlier filings ('+(notices.length-5)+')</summary>'+notices.slice(5).map(n=>sourceRow(n.url,"file-text",n.title,dateFmt(n.date,true))).join("")+'</details>' : ""}</section>
+        <section class="panel public-archive-panel"><div class="section-head public-panel-head"><div><h2>Past listings</h2><p>Verified trading admissions, most recent first.</p></div>
+        <a class="text-link" href="#archive">View archive ${ico("arrow-right")}</a></div>${rows.length ? listings(rows) : noRecords()}</section>
+        <section class="panel public-official"><div class="section-head"><div><h2>Competitive Insights</h2><p>Real-time analyst sentiment and listing performance metrics to help you compare IPOs.</p></div>
+          ${analystRows ? `<div class="insight-grid">${analystRows}</div>` : '<p class="body-text">No competitive data available for current offers at this time.</p>'}</section></div>`;
+      }
 
   function publicArchiveView() {
     const count = archiveRows().length;

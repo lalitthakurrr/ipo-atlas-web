@@ -162,3 +162,50 @@
   .public-record-source { grid-row: 2; grid-column: 2; }
   .public-archive-controls .input-icon { width: 100%; }
 }
+
+/* Competitive Insights Panel */
+.insight-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.public-insight-card {
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.public-insight-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1a1a1a;
+  line-height: 1.3;
+}
+.insight-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 13px;
+  color: #555;
+}
+.insight-gain {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.insight-sub {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.insight-rating {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 12px;
+  background: #e8f4ea;
+  color: #2e7d32;
+}

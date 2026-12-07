@@ -142,9 +142,9 @@
       ],
       "researchAt": "2026-11-29T20:22:10.397931+05:30",
       "competitive": {
-        "listing_gain": 34.74,
-        "sub_rank": 49,
-        "rating": "Avoid"
+        "listing_gain": 40.98,
+        "sub_rank": 22,
+        "rating": "Neutral"
       }
     },
     {
@@ -293,9 +293,9 @@
       ],
       "researchAt": "2026-11-29T20:22:10.685127+05:30",
       "competitive": {
-        "listing_gain": 41.9,
-        "sub_rank": 45,
-        "rating": "Avoid"
+        "listing_gain": 11.92,
+        "sub_rank": 11,
+        "rating": "Subscribe"
       }
     },
     {
@@ -482,8 +482,8 @@
       "subscriptions": {},
       "subUpdated": null,
       "competitive": {
-        "listing_gain": 22.86,
-        "sub_rank": 38,
+        "listing_gain": 23.85,
+        "sub_rank": 43,
         "rating": "Subscribe"
       }
     },
@@ -645,9 +645,9 @@
       ],
       "researchAt": "2026-11-29T20:22:10.490734+05:30",
       "competitive": {
-        "listing_gain": 13.86,
-        "sub_rank": 50,
-        "rating": "Subscribe"
+        "listing_gain": 23.19,
+        "sub_rank": 42,
+        "rating": "Avoid"
       }
     },
     {
@@ -844,9 +844,9 @@
       "subscriptions": {},
       "subUpdated": null,
       "competitive": {
-        "listing_gain": 25.07,
-        "sub_rank": 29,
-        "rating": "Apply for Listing"
+        "listing_gain": 38.32,
+        "sub_rank": 36,
+        "rating": "Avoid"
       }
     },
     {
@@ -1048,8 +1048,8 @@
       "subscriptions": {},
       "subUpdated": null,
       "competitive": {
-        "listing_gain": 17.97,
-        "sub_rank": 3,
+        "listing_gain": 6.07,
+        "sub_rank": 9,
         "rating": "Apply for Listing"
       }
     },
@@ -1257,9 +1257,9 @@
       },
       "subUpdated": "2026-11-27T18:55:58",
       "competitive": {
-        "listing_gain": 20.01,
-        "sub_rank": 13,
-        "rating": "Apply for Listing"
+        "listing_gain": 38.85,
+        "sub_rank": 19,
+        "rating": "Subscribe"
       }
     },
     {
@@ -1495,9 +1495,9 @@
       },
       "subUpdated": "2026-11-27T18:55:57",
       "competitive": {
-        "listing_gain": 41.2,
-        "sub_rank": 40,
-        "rating": "Apply for Listing"
+        "listing_gain": 38.85,
+        "sub_rank": 47,
+        "rating": "Avoid"
       }
     },
     {
@@ -14256,5 +14256,11 @@
     }
   ],
   "warnings": [],
-  "source": "https://www.investorgain.com/report/ipo-gmp-live/331/"
+  "source": "https://www.investorgain.com/report/ipo-gmp-live/331/",
+  "delivery": {
+    "mode": "open-history",
+    "checkedAt": "2026-12-07T06:40:20.240957+00:00",
+    "nextCheckAt": "2026-12-07T07:17:00+00:00",
+    "version": "f141ea942766f101bd6e"
+  }
 }

@@ -109,7 +109,7 @@
         <section class="panel public-official"><h2>Research tools</h2>
           <a class="public-source" href="#gmp"><span class="public-source-icon">${ico("activity")}</span><span><strong>Grey market premiums</strong><small>Publisher quotes and dated market coverage</small></span>${ico("arrow-up-right", "public-source-arrow")}</a>
           <a class="public-source" href="#documents"><span class="public-source-icon">${ico("file-search")}</span><span><strong>Document lab</strong><small>Read financials and risks with page-level evidence</small></span>${ico("arrow-up-right", "public-source-arrow")}</a>
-          <p class="public-coverage">Last filing check · ${esc(stampIST(S.market.filingsCheckedAt))}</p></section></div>
+          <p class="public-coverage">Last filing check · ${esc(stampIST(S.market.delivery.checkedAt))}</p></section></div>
         <section class="panel"><div class="section-head public-panel-head"><div><h2>Open & upcoming IPOs</h2><p>Bid windows in India Standard Time.</p></div><a class="text-link" href="#explorer">Explore all ${ico("arrow-right")}</a></div>
           ${current.length ? '<ul class="public-listings">'+schedule+'</ul>' : empty("No verified bid windows", "Review the latest filing announcements below.", "calendar-days")}</section>
         <section class="panel public-official"><div class="section-head"><div><h2>Filing announcements</h2><p>Red herring prospectuses and amendments published by SEBI.</p></div>${external(sebi,"All filings","text-link")}</div>

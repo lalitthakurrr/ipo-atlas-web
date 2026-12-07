@@ -1,0 +1,53 @@
+name: Publish IPO Atlas
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      use_snapshot:
+        description: Publish the repository's saved historical snapshot with its original check time
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ipo-atlas-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      HAS_FEED: ${{ secrets.IPO_FEED_URL != '' }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install authorized-feed client
+        if: ${{ env.HAS_FEED == 'true' }}
+        run: python -m pip install 'requests==2.34.2'
+      - name: Check market sources
+        if: ${{ inputs.use_snapshot != true }}
+        env:
+          IPO_FEED_URL: ${{ secrets.IPO_FEED_URL }}
+          IPO_FEED_TOKEN: ${{ secrets.IPO_FEED_TOKEN }}
+          IPO_PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: python tools/refresh_public.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publish verified snapshot
+        id: deploy
+        uses: actions/deploy-pages@v4

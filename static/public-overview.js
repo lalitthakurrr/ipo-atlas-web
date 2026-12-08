@@ -88,15 +88,25 @@
       ${badge(r)}<span class="offer-window">${dateFmt(r.open)} – ${dateFmt(r.close)}</span></li>`).join("");
 
     // Competitive Insight Cards - IPOJi style metrics
-    const analystRows = current.map(r => {
+    const insightIssues = current.length ? current : (S.issues || []).slice(0, 3);
+    const analystRows = insightIssues.map(r => {
       const comp = r.competitive || {};
+      const ratingClass = comp.rating === "Apply" || comp.rating === "Subscribe" ? "positive" : (comp.rating === "Avoid" ? "negative" : "neutral");
       return `
         <div class="public-insight-card">
-          <h3>${esc(r.name)}</h3>
-          <div class="insight-meta">
-            <span class="insight-gain">${comp.listing_gain !== undefined ? fmt(comp.listing_gain) + "% listing gain" : "—"}</span>
-            <span class="insight-sub">${comp.sub_rank ? "Sub Rank #" + comp.sub_rank : "—"}</span>
-            ${comp.rating ? `<span class="insight-rating">${comp.rating}</span>` : ""}
+          <div class="insight-header">
+            <h3>${esc(r.name)}</h3>
+            ${comp.rating ? `<span class="insight-rating ${ratingClass}">${esc(comp.rating)}</span>` : ""}
+          </div>
+          <div class="insight-metrics">
+            <div class="insight-metric-item">
+              <span class="metric-label">Projected Gain</span>
+              <span class="metric-value positive">+${~~(comp.listing_gain || 0)}%</span>
+            </div>
+            <div class="insight-metric-item">
+              <span class="metric-label">Subscription Rank</span>
+              <span class="metric-value">#${comp.sub_rank || "—"}</span>
+            </div>
           </div>
         </div>`;
     }).join("");
@@ -109,7 +119,7 @@
         <section class="panel public-official"><h2>Research tools</h2>
           <a class="public-source" href="#gmp"><span class="public-source-icon">${ico("activity")}</span><span><strong>Grey market premiums</strong><small>Publisher quotes and dated market coverage</small></span>${ico("arrow-up-right", "public-source-arrow")}</a>
           <a class="public-source" href="#documents"><span class="public-source-icon">${ico("file-search")}</span><span><strong>Document lab</strong><small>Read financials and risks with page-level evidence</small></span>${ico("arrow-up-right", "public-source-arrow")}</a>
-          <p class="public-coverage">Last filing check · ${esc(stampIST(S.market.filingsCheckedAt))}</p></section></div>
+          <p class="public-coverage">Last filing check · ${esc(stampIST(S.market.delivery.checkedAt))}</p></section></div>
         <section class="panel"><div class="section-head public-panel-head"><div><h2>Open & upcoming IPOs</h2><p>Bid windows in India Standard Time.</p></div><a class="text-link" href="#explorer">Explore all ${ico("arrow-right")}</a></div>
           ${current.length ? '<ul class="public-listings">'+schedule+'</ul>' : empty("No verified bid windows", "Review the latest filing announcements below.", "calendar-days")}</section>
         <section class="panel public-official"><div class="section-head"><div><h2>Filing announcements</h2><p>Red herring prospectuses and amendments published by SEBI.</p></div>${external(sebi,"All filings","text-link")}</div>

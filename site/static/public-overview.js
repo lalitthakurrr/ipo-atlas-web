@@ -88,15 +88,25 @@
       ${badge(r)}<span class="offer-window">${dateFmt(r.open)} – ${dateFmt(r.close)}</span></li>`).join("");
 
     // Competitive Insight Cards - IPOJi style metrics
-    const analystRows = current.map(r => {
+    const insightIssues = current.length ? current : (S.issues || []).slice(0, 3);
+    const analystRows = insightIssues.map(r => {
       const comp = r.competitive || {};
+      const ratingClass = comp.rating === "Apply" || comp.rating === "Subscribe" ? "positive" : (comp.rating === "Avoid" ? "negative" : "neutral");
       return `
         <div class="public-insight-card">
-          <h3>${esc(r.name)}</h3>
-          <div class="insight-meta">
-            <span class="insight-gain">${comp.listing_gain !== undefined ? fmt(comp.listing_gain) + "% listing gain" : "—"}</span>
-            <span class="insight-sub">${comp.sub_rank ? "Sub Rank #" + comp.sub_rank : "—"}</span>
-            ${comp.rating ? `<span class="insight-rating">${comp.rating}</span>` : ""}
+          <div class="insight-header">
+            <h3>${esc(r.name)}</h3>
+            ${comp.rating ? `<span class="insight-rating ${ratingClass}">${esc(comp.rating)}</span>` : ""}
+          </div>
+          <div class="insight-metrics">
+            <div class="insight-metric-item">
+              <span class="metric-label">Projected Gain</span>
+              <span class="metric-value positive">+${~~(comp.listing_gain || 0)}%</span>
+            </div>
+            <div class="insight-metric-item">
+              <span class="metric-label">Subscription Rank</span>
+              <span class="metric-value">#${comp.sub_rank || "—"}</span>
+            </div>
           </div>
         </div>`;
     }).join("");

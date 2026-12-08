@@ -6,7 +6,7 @@
     if (cached && Date.now() - checked < 5000) return cached;
     if (!pending) {
       pending = (async () => {
-        const response = await fetch("/data/market.json", {cache: "no-cache"});
+        const response = await fetch("/api/market.json", {cache: "no-cache"});
         if (!response.ok) throw new Error("The published directory is temporarily unavailable.");
         const data = await response.json();
         if (!Array.isArray(data.issues) || !data.delivery)

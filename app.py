@@ -134,6 +134,15 @@ def home():
     return send_from_directory(app.static_folder, "index.html")
 
 
+@app.get("/public/")
+def public_home():
+    """Serve the public site homepage from site/index.html."""
+    public_index = Path(__file__).parent / "site" / "index.html"
+    if public_index.exists():
+        return public_index.read_text(encoding='utf-8')
+    abort(404, "Public site not built. Run 'python pages/build.py' first.")
+
+
 @lru_cache(maxsize=3)
 def catalog_body(version, compressed):
     raw = json.dumps(market.read(), ensure_ascii=False, separators=(",", ":")).encode()
@@ -156,6 +165,17 @@ def catalog():
     response.headers["Cache-Control"] = "public, max-age=0, must-revalidate"
     response.set_etag(etag)
     return response
+
+
+@app.get("/api/market.json")
+def public_market():
+    """Serve the public site dataset from site/data/market.json at /api/market.json."""
+    public_data_path = Path(__file__).parent / "site" / "data" / "market.json"
+    if not public_data_path.exists():
+        abort(404, "Public market data not available.")
+    with open(public_data_path, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+    return jsonify(data)
 
 
 @app.get("/healthz")

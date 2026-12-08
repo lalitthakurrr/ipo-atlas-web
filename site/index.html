@@ -42,7 +42,7 @@
       // Fetch market data and render after all scripts load
       (async () => {
         try {
-          const response = await fetch('/data/market.json');
+          const response = await fetch('/api/market.json');
           if (!response.ok) throw new Error('Failed to load market data');
           const data = await response.json();
 

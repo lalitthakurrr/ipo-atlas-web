@@ -52,7 +52,6 @@ def collect():
         "ids": "|".join(ISSUES),
         "props": "claims",
         "format": "json",
-        "maxlag": 5,
     })
     request = Request(f"{API}?{query}", headers={
         "User-Agent": "IPOAtlas/1.0 (https://github.com/lalitthakurrr/ipo-atlas-web; Indian IPO listing archive)",
@@ -60,6 +59,9 @@ def collect():
     })
     with urlopen(request, timeout=25) as response:
         result = json.load(response)
+    if "error" in result:
+        error = result["error"]
+        raise ValueError(f"Wikidata API error ({error.get('code')}): {error.get('info')}")
     entities = result.get("entities", {})
     if set(entities) != set(ISSUES):
         raise ValueError("Wikidata returned an incomplete selection of issuers.")
